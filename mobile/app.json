@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Parkway",
+    "slug": "parkway",
+    "scheme": "parkway",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "app.parkway.client" },
+    "android": { "package": "app.parkway.client" },
+    "plugins": ["expo-router"],
+    "extra": {
+      "router": { "origin": false }
+    }
+  }
+}
