@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: parkway-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: api
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/parkway.db
+      - key: WEB_ORIGIN
+        sync: false
+    disk:
+      name: parkway-data
+      mountPath: /var/data
+      sizeGB: 1

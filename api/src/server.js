@@ -13,8 +13,15 @@ const me = require('./routes/me');
 
 initDb();
 
+if (!process.env.JWT_SECRET) {
+  console.warn('[parkway-api] JWT_SECRET is unset; using dev default. Set JWT_SECRET in production.');
+}
+
 const app = express();
-app.use(cors());
+const corsOrigin = process.env.WEB_ORIGIN
+  ? process.env.WEB_ORIGIN.split(',').map((s) => s.trim())
+  : true;
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 app.use(morgan('dev'));
 
